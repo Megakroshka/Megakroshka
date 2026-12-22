@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Банк: оператор получает сводку — кейс | Анель Ахметова</title>
+<meta name="description" content="Агенты предлагают кредиты и карты и возвращают клиентов, которые бросили оформление. Если клиент просит человека, оператор получает разговор уже разобранным.">
+<meta property="og:title" content="Банк: оператор получает сводку — кейс Анель Ахметовой">
+<meta property="og:description" content="Агенты предлагают кредиты и карты и возвращают клиентов, которые бросили оформление. Если клиент просит человека, оператор получает разговор уже разобранным.">
+<meta property="og:image" content="https://megakroshka.github.io/Megakroshka/img/Anel.jpg">
+<meta name="theme-color" content="#0d1626">
+<link rel="icon" href="../../icons/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/case.css">
+<link rel="stylesheet" href="../../css/transitions.css">
+<style>:root { --accent: #b69cff; --next: #8ef0cf; }</style>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body class="case-page">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true">
+  <div class="tag" data-stage="1"><b>Продукт</b>условия кредита и карты</div>
+  <div class="tag" data-stage="2"><b>Скоринг</b>статус из API банка</div>
+  <div class="tag" data-stage="3"><b>Перевод</b>вместе со сводкой</div>
+  <div class="tag" data-stage="4"><b>Оператор</b>видит суть разговора</div>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="../../" data-vt>Анель Ахметова</a>
+    <a class="top__back" href="../../#cases" data-vt>Все кейсы</a>
+  </div>
+</header>
+
+<nav class="rail" aria-hidden="true">
+  <span>Начало</span>
+  <span>Предложение</span>
+  <span>Скоринг</span>
+  <span>Перевод</span>
+  <span>Сводка</span>
+</nav>
+
+<main>
+  <section class="chap chap--hero">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="case-kicker">Кейс 2 из 4. Голосовые агенты для банков</p>
+        <h1 class="case-title" style="view-transition-name: case-title">Банк: оператор получает сводку</h1>
+        <p class="case-lead">Агенты предлагают кредиты и карты и возвращают клиентов, которые бросили оформление. Если клиент просит человека, оператор получает разговор уже разобранным.</p>
+        <dl class="case-meta">
+          <dt>Роль</dt><dd>сценарии, промпты, участие в интеграции</dd>
+          <dt>Стек</dt><dd>граф сценария, API банка</dd>
+          <dt>Языки</dt><dd>русский, казахский</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Предложение</p>
+        <h2>Вернуть клиента к заявке</h2>
+        <ul class="say">
+          <li class="bot"><span class="who">Агент</span>Здравствуйте! Вы начали оформлять кредит и не закончили. Помочь завершить?</li>
+          <li class="client"><span class="who">Клиент</span>Да, а какая там ставка?</li>
+        </ul>
+        <p>Агент знает условия продукта и отвечает коротко: одна мысль за реплику, числа словами.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Скоринг</p>
+        <h2>Статус заявки из API</h2>
+        <p>Агент узнаёт статус скоринга по API банка и не обещает того, что банк не одобрил.</p>
+        <p class="aside">Что сказать при каждом статусе, решает код, а не модель.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Перевод</p>
+        <h2>Клиент просит живого человека</h2>
+        <ul class="say">
+          <li class="client"><span class="who">Клиент</span>Соедините с оператором.</li>
+          <li class="bot"><span class="who">Агент</span>Соединяю. Передам, что вы уточняли ставку по кредиту.</li>
+        </ul>
+        <p>Перевод уходит вместе со сводкой разговора.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Сводка</p>
+        <h2>Оператор не начинает с нуля</h2>
+        <pre class="code">{
+  <b>"product"</b>: "кредит наличными",
+  <b>"stage"</b>: "заявка не завершена",
+  <b>"questions"</b>: ["ставка", "срок"],
+  <b>"language"</b>: "ru"
+}</pre>
+        <p>Сводку агент собирает в формате банка. Поля здесь для примера, в проекте их задаёт банк.</p>
+      </div>
+    </div>
+  </section>
+  <section class="case-end">
+    <div class="wrap">
+      <p class="result">Оператор сразу видит, что хочет клиент и на чём остановился разговор.</p>
+      <p class="result-note">Названия банков не указываю: проекты коммерческие.</p>
+      <a class="next" href="../graf/" data-vt>
+        <small>Следующий кейс</small>
+        <strong>Из одного промпта в граф сценария</strong>
+      </a>
+      <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
+    </div>
+  </section>
+</main>
+
+<script src="../../js/nav.js"></script>
+<script type="module" src="../../js/cases/bank.js"></script>
+</body>
+</html>
