@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram-бот для каталога — кейс | Анель Ахметова</title>
+<meta name="description" content="Бот ведёт пользователя по каталогу товаров. Бэкенд на FastAPI, база MySQL, всё в контейнерах.">
+<meta property="og:title" content="Telegram-бот для каталога — кейс Анель Ахметовой">
+<meta property="og:description" content="Бот ведёт пользователя по каталогу товаров. Бэкенд на FastAPI, база MySQL, всё в контейнерах.">
+<meta property="og:image" content="https://megakroshka.github.io/Megakroshka/img/Anel.jpg">
+<meta name="theme-color" content="#0d1626">
+<link rel="icon" href="../../icons/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/case.css">
+<link rel="stylesheet" href="../../css/transitions.css">
+<style>:root { --accent: #5fb8ff; --next: #ffb066; }</style>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body class="case-page">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true">
+  <div class="tag" data-stage="1"><b>Telegram</b>диалог с кнопками</div>
+  <div class="tag" data-stage="2"><b>FastAPI</b>бот ходит в базу через API</div>
+  <div class="tag" data-stage="3"><b>MySQL</b>модели на SQLAlchemy</div>
+  <div class="tag" data-stage="4"><b>Docker Compose</b>одна команда</div>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="../../" data-vt>Анель Ахметова</a>
+    <a class="top__back" href="../../#cases" data-vt>Все кейсы</a>
+  </div>
+</header>
+
+<nav class="rail" aria-hidden="true">
+  <span>Начало</span>
+  <span>Telegram</span>
+  <span>API</span>
+  <span>База</span>
+  <span>Запуск</span>
+</nav>
+
+<main>
+  <section class="chap chap--hero">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="case-kicker">Кейс 4 из 4. Пет-проект</p>
+        <h1 class="case-title" style="view-transition-name: case-title">Telegram-бот для каталога</h1>
+        <p class="case-lead">Бот ведёт пользователя по каталогу товаров. Бэкенд на FastAPI, база MySQL, всё в контейнерах.</p>
+        <dl class="case-meta">
+          <dt>Роль</dt><dd>всё сама</dd>
+          <dt>Стек</dt><dd>Python, FastAPI, SQLAlchemy, MySQL, Docker Compose</dd>
+          <dt>Код</dt><dd><a class="link" href="https://github.com/Megakroshka/FastAPITgBot" target="_blank" rel="noopener">GitHub</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Telegram</p>
+        <h2>Каталог в диалоге</h2>
+        <p>Пользователь пишет боту, бот отвечает кнопками и ведёт по разделам каталога.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">API</p>
+        <h2>Бот не ходит в базу сам</h2>
+        <p>Все данные бот получает через API на FastAPI. Так бота и бэкенд можно менять отдельно.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">База</p>
+        <h2>MySQL и SQLAlchemy</h2>
+        <p>Таблицы описаны моделями SQLAlchemy, каталог хранится в MySQL.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Запуск</p>
+        <h2>Три контейнера, одна команда</h2>
+        <pre class="code"><b>docker compose up</b> -d</pre>
+        <p>Бот, API и база живут в отдельных контейнерах и поднимаются вместе.</p>
+      </div>
+    </div>
+  </section>
+  <section class="case-end">
+    <div class="wrap">
+      <p class="result">Маленький проект, но весь путь мой: от диалога до базы и запуска.</p>
+      <p class="result-note">Код открыт: <a class="link" href="https://github.com/Megakroshka/FastAPITgBot" target="_blank" rel="noopener">github.com/Megakroshka/FastAPITgBot</a></p>
+      <a class="next" href="../dom/" data-vt>
+        <small>Следующий кейс</small>
+        <strong>Агент подбора жилья</strong>
+      </a>
+      <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
+    </div>
+  </section>
+</main>
+
+<script src="../../js/nav.js"></script>
+<script type="module" src="../../js/cases/bot.js"></script>
+</body>
+</html>
