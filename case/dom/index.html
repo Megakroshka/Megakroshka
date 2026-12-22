@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Агент подбора жилья — кейс | Анель Ахметова</title>
+<meta name="description" content="Звонит клиенту, узнаёт город, район, комнаты и бюджет и называет только те жилые комплексы, которые сейчас в продаже.">
+<meta property="og:title" content="Агент подбора жилья — кейс Анель Ахметовой">
+<meta property="og:description" content="Звонит клиенту, узнаёт город, район, комнаты и бюджет и называет только те жилые комплексы, которые сейчас в продаже.">
+<meta property="og:image" content="https://megakroshka.github.io/Megakroshka/img/Anel.jpg">
+<meta name="theme-color" content="#0d1626">
+<link rel="icon" href="../../icons/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/case.css">
+<link rel="stylesheet" href="../../css/transitions.css">
+<style>:root { --accent: #ffb066; --next: #b69cff; }</style>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body class="case-page">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true">
+  <div class="tag" data-stage="1"><b>Выдуманный объект</b>похожий текст из базы знаний</div>
+  <div class="tag" data-stage="2"><b>Фильтр</b>район, комнаты, бюджет</div>
+  <div class="tag" data-stage="3"><b>API портала</b>не больше трёх запросов</div>
+  <div class="tag" data-stage="4"><b>Реальный комплекс</b>есть в ответе API</div>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="../../" data-vt>Анель Ахметова</a>
+    <a class="top__back" href="../../#cases" data-vt>Все кейсы</a>
+  </div>
+</header>
+
+<nav class="rail" aria-hidden="true">
+  <span>Начало</span>
+  <span>Было</span>
+  <span>Разговор</span>
+  <span>Запрос</span>
+  <span>Ответ</span>
+</nav>
+
+<main>
+  <section class="chap chap--hero">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="case-kicker">Кейс 1 из 4. Голосовой агент, недвижимость</p>
+        <h1 class="case-title" style="view-transition-name: case-title">Агент подбора жилья</h1>
+        <p class="case-lead">Звонит клиенту, узнаёт город, район, комнаты и бюджет и называет только те жилые комплексы, которые сейчас в продаже.</p>
+        <dl class="case-meta">
+          <dt>Роль</dt><dd>сценарий, промпты, интеграция</dd>
+          <dt>Стек</dt><dd>граф сценария, Python, REST API</dd>
+          <dt>Языки</dt><dd>русский, казахский</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Было</p>
+        <h2>База знаний иногда выдумывала</h2>
+        <p>Сначала агент искал комплексы в базе знаний (RAG). Иногда он находил похожий текст и называл объект, которого нет в продаже.</p>
+        <p class="aside">Для подбора жилья это хуже, чем промолчать: клиент записывается на просмотр того, чего нет.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Разговор</p>
+        <h2>Параметры собираются в диалоге</h2>
+        <ul class="say">
+          <li class="client"><span class="who">Клиент</span>Ну, двушку где-нибудь в Бостандыкском, до сорока миллионов.</li>
+          <li class="bot"><span class="who">Агент</span>Поняла: двухкомнатная, Бостандыкский район, до сорока миллионов. Ипотека нужна?</li>
+        </ul>
+        <ul class="chips"><li>Город</li><li class="hit">Район</li><li class="hit">Комнаты</li><li class="hit">Бюджет</li><li>Ипотека и взнос</li></ul>
+        <p>Модель только понимает ответы клиента. Что спросить дальше, решает граф сценария.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Запрос</p>
+        <h2>К API идёт код, а не модель</h2>
+        <pre class="code"><i># ответы клиента → параметры запроса</i>
+{
+  <b>"city"</b>: "Алматы",
+  <b>"district"</b>: "Бостандыкский",
+  <b>"rooms"</b>: 2,
+  <b>"price_max"</b>: 40000000
+}</pre>
+        <p>Код приводит ответы к параметрам API, сам делает запрос и кладёт в контекст модели короткий список. На один подбор не больше трёх запросов.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Ответ</p>
+        <h2>Только то, что вернул API</h2>
+        <ul class="say">
+          <li class="bot"><span class="who">Агент</span>Нашла три комплекса в Бостандыкском районе. Рассказать про первый?</li>
+        </ul>
+        <p>Названия агент берёт ровно из ответа API, числа произносит словами, чтобы синтез речи их не исказил.</p>
+      </div>
+    </div>
+  </section>
+  <section class="case-end">
+    <div class="wrap">
+      <p class="result">Агент называет только объекты из ответа API и не может выдумать комплекс.</p>
+      <p class="result-note">Перед каждой выкладкой сценарий проходит набор тестовых диалогов, а после — разбор реальных звонков.</p>
+      <a class="next" href="../bank/" data-vt>
+        <small>Следующий кейс</small>
+        <strong>Банк: оператор получает сводку</strong>
+      </a>
+      <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
+    </div>
+  </section>
+</main>
+
+<script src="../../js/nav.js"></script>
+<script type="module" src="../../js/cases/dom.js"></script>
+</body>
+</html>
