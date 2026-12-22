@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/transitions.css">
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
@@ -155,42 +156,46 @@
     </div>
 
     <article class="case" role="tabpanel" id="case-0" aria-labelledby="tab-0">
-      <h3>Агент подбора жилья: API вместо базы знаний</h3>
+      <h3 style="view-transition-name: case-title">Агент подбора жилья: API вместо базы знаний</h3>
       <div class="pipe" data-nodes="Клиент|Агент|Код на Python|API портала|Ответ"></div>
       <dl>
         <dt>Задача</dt><dd>Агент подбирал жилые комплексы по базе знаний (RAG) и иногда называл объекты, которых нет в продаже.</dd>
         <dt>Решение</dt><dd>Убрала базу знаний и подключила API портала недвижимости. Город, район, комнаты и бюджет агент собирает в разговоре, код приводит их к параметрам запроса и сам делает запрос. На один подбор не больше трёх запросов.</dd>
         <dt>Результат</dt><dd>Агент называет только объекты из ответа API и не может выдумать комплекс.</dd>
       </dl>
+      <a class="btn case__open" href="case/dom/" data-vt>Открыть кейс</a>
     </article>
 
     <article class="case" role="tabpanel" id="case-1" aria-labelledby="tab-1" hidden>
-      <h3>Банковские агенты: перевод на оператора со сводкой</h3>
+      <h3 style="view-transition-name: case-title">Банковские агенты: перевод на оператора со сводкой</h3>
       <div class="pipe" data-nodes="Клиент|Агент|Сводка разговора|API банка|Оператор"></div>
       <dl>
         <dt>Задача</dt><dd>Агенты предлагают кредиты и карты и дожимают клиентов, которые не закончили оформление. Когда клиент просит живого человека, оператор не должен начинать с нуля.</dd>
         <dt>Решение</dt><dd>Участвовала в интеграции с API банка: при переводе агент отправляет сводку разговора в формате банка, а по API проверяется статус скоринга.</dd>
         <dt>Результат</dt><dd>Оператор сразу видит, что хочет клиент и на чём остановился разговор.</dd>
       </dl>
+      <a class="btn case__open" href="case/bank/" data-vt>Открыть кейс</a>
     </article>
 
     <article class="case" role="tabpanel" id="case-2" aria-labelledby="tab-2" hidden>
-      <h3>Из одного длинного промпта в граф сценария</h3>
+      <h3 style="view-transition-name: case-title">Из одного длинного промпта в граф сценария</h3>
       <div class="pipe" data-nodes="Монолитный промпт|Узлы диалога|Код-узлы|Тесты диалогов|Релиз"></div>
       <dl>
         <dt>Задача</dt><dd>Первые агенты жили в одном большом промпте. Правка одного места ломала другое, а чем длиннее текст, тем хуже модель держала правила.</dd>
         <dt>Решение</dt><dd>Разбила диалог на узлы с короткими промптами и условиями перехода, решения вынесла в код. Перед релизом гоняю набор тестовых диалогов и разбираю логи звонков своими скриптами.</dd>
         <dt>Результат</dt><dd>Поведение стало предсказуемым, правки точечными.</dd>
       </dl>
+      <a class="btn case__open" href="case/graf/" data-vt>Открыть кейс</a>
     </article>
 
     <article class="case" role="tabpanel" id="case-3" aria-labelledby="tab-3" hidden>
-      <h3>Telegram-бот для каталога товаров</h3>
+      <h3 style="view-transition-name: case-title">Telegram-бот для каталога товаров</h3>
       <div class="pipe" data-nodes="Telegram|Бот|FastAPI|MySQL"></div>
       <dl>
         <dt>Что это</dt><dd>Пет-проект: бот ведёт пользователя диалогом по каталогу, бэкенд на FastAPI, база MySQL через SQLAlchemy. Бот, API и база в отдельных контейнерах, поднимаются одной командой Docker Compose.</dd>
         <dt>Код</dt><dd><a class="link" href="https://github.com/Megakroshka/FastAPITgBot" target="_blank" rel="noopener">github.com/Megakroshka/FastAPITgBot</a></dd>
       </dl>
+      <a class="btn case__open" href="case/bot/" data-vt>Открыть кейс</a>
     </article>
   </div>
 </section>
@@ -277,6 +282,7 @@
   </div>
 </footer>
 
+<script src="js/nav.js"></script>
 <script src="js/site.js"></script>
 <script type="module" src="js/scene.js"></script>
 </body>
