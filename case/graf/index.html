@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Из одного промпта в граф сценария — кейс | Анель Ахметова</title>
+<meta name="description" content="Как я перестраиваю агентов, чтобы правка в одном месте не ломала другое.">
+<meta property="og:title" content="Из одного промпта в граф сценария — кейс Анель Ахметовой">
+<meta property="og:description" content="Как я перестраиваю агентов, чтобы правка в одном месте не ломала другое.">
+<meta property="og:image" content="https://megakroshka.github.io/Megakroshka/img/Anel.jpg">
+<meta name="theme-color" content="#0d1626">
+<link rel="icon" href="../../icons/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/case.css">
+<link rel="stylesheet" href="../../css/transitions.css">
+<style>:root { --accent: #8ef0cf; --next: #5fb8ff; }</style>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body class="case-page">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true">
+  <div class="tag" data-stage="1"><b>Монолитный промпт</b>все правила в одном тексте</div>
+  <div class="tag" data-stage="2"><b>Узел</b>короткий промпт и условие перехода</div>
+  <div class="tag" data-stage="3"><b>Код-узел</b>ветвление, проверка, API</div>
+  <div class="tag" data-stage="4"><b>Тесты</b>прогон перед выкладкой</div>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="../../" data-vt>Анель Ахметова</a>
+    <a class="top__back" href="../../#cases" data-vt>Все кейсы</a>
+  </div>
+</header>
+
+<nav class="rail" aria-hidden="true">
+  <span>Начало</span>
+  <span>Было</span>
+  <span>Узлы</span>
+  <span>Распределение</span>
+  <span>Проверка</span>
+</nav>
+
+<main>
+  <section class="chap chap--hero">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="case-kicker">Кейс 3 из 4. Архитектура агентов</p>
+        <h1 class="case-title" style="view-transition-name: case-title">Из одного промпта в граф сценария</h1>
+        <p class="case-lead">Как я перестраиваю агентов, чтобы правка в одном месте не ломала другое.</p>
+        <dl class="case-meta">
+          <dt>Роль</dt><dd>проектирование сценариев</dd>
+          <dt>Стек</dt><dd>граф диалога, код-узлы, Python</dd>
+          <dt>Проверка</dt><dd>тестовые диалоги, логи звонков</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Было</p>
+        <h2>Один большой промпт</h2>
+        <p>Первые агенты жили в одном промпте на несколько страниц. Чем длиннее текст, тем хуже модель держит правила.</p>
+        <p class="aside">Правка в одном месте ломала поведение в другом.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Узлы</p>
+        <h2>Диалог разбит на шаги</h2>
+        <p>Приветствие, параметры, возражения, заявка — у каждого узла короткий промпт и условие перехода одной строкой, запрет первым.</p>
+        <ul class="chips"><li>Приветствие</li><li>Параметры</li><li>Возражения</li><li>Заявка</li><li>Перевод</li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Распределение</p>
+        <h2>Что делает модель, а что код</h2>
+        <ul class="chips"><li class="hit">Модель: понять ответ клиента</li><li class="hit">Модель: ответить вне сценария</li></ul>
+        <ul class="chips"><li>Код: ветвление</li><li>Код: проверка данных</li><li>Код: запрос к API</li></ul>
+        <p>Модель небольшая, temperature 0. Решения, которые можно посчитать, отдаю коду.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Проверка</p>
+        <h2>Тесты и разбор звонков</h2>
+        <p>Перед выкладкой гоняю набор тестовых диалогов. Логи реальных звонков разбираю своими скриптами: где модель ошиблась, перепутала язык или сломался переход.</p>
+        <p class="aside">Каждую правку записываю в историю: звонок, что нашли, что сделали.</p>
+      </div>
+    </div>
+  </section>
+  <section class="case-end">
+    <div class="wrap">
+      <p class="result">Поведение стало предсказуемым, правки — точечными.</p>
+      <p class="result-note">Этот подход теперь основа всех моих агентов: и подбора жилья, и банковских.</p>
+      <a class="next" href="../bot/" data-vt>
+        <small>Следующий кейс</small>
+        <strong>Telegram-бот для каталога</strong>
+      </a>
+      <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
+    </div>
+  </section>
+</main>
+
+<script src="../../js/nav.js"></script>
+<script type="module" src="../../js/cases/graf.js"></script>
+</body>
+</html>
