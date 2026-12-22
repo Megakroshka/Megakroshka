@@ -374,3 +374,5 @@ main, .top, .contacts { position: relative; z-index: 3; }
   .top__nav a:nth-child(4) { display: none; }
   .stagebar__row { margin-inline: 1.5rem; }
 }
+
+.case__open { margin-top: 2rem; }

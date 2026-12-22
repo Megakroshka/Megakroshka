@@ -1,0 +1,35 @@
+/* Page transitions between the main page and case pages (cross-document View Transitions).
+   The old page tilts back into depth, the new one rises out of it; the case title morphs. */
+@view-transition { navigation: auto; }
+
+::view-transition-group(root) { animation-duration: .9s; }
+::view-transition-old(root) {
+  animation: vt-out .7s cubic-bezier(.6, 0, .4, 1) both;
+  transform-origin: 50% 0%;
+}
+::view-transition-new(root) {
+  animation: vt-in .9s cubic-bezier(.2, .7, .2, 1) .15s both;
+  transform-origin: 50% 100%;
+}
+@keyframes vt-out {
+  to { transform: perspective(1200px) rotateX(14deg) translateZ(-320px) translateY(-6%); opacity: 0; filter: blur(6px); }
+}
+@keyframes vt-in {
+  from { transform: perspective(1200px) rotateX(-12deg) translateZ(-260px) translateY(10%); opacity: 0; filter: blur(8px); }
+}
+
+::view-transition-group(case-title) { animation-duration: .85s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+::view-transition-old(case-title), ::view-transition-new(case-title) { height: 100%; object-fit: contain; object-position: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Fallback for browsers without cross-document transitions: js/nav.js adds .leaving before navigating. */
+html.leaving body {
+  transition: transform .55s cubic-bezier(.6, 0, .4, 1), opacity .55s ease, filter .55s ease;
+  transform: perspective(1200px) rotateX(10deg) translateZ(-240px);
+  transform-origin: 50% 0%;
+  opacity: 0;
+  filter: blur(6px);
+}
