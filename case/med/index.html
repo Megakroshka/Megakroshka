@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Клиника: запись на приём — кейс | Анель Ахметова</title>
+<meta name="description" content="Агент рассказывает об акциях и услугах медицинских центров и косметологических клиник, отвечает на частые вопросы и записывает на приём.">
+<meta property="og:title" content="Клиника: запись на приём — кейс Анель Ахметовой">
+<meta property="og:description" content="Агент рассказывает об акциях и услугах медицинских центров и косметологических клиник, отвечает на частые вопросы и записывает на приём.">
+<meta property="og:image" content="https://megakroshka.github.io/Megakroshka/img/Anel.jpg">
+<meta name="theme-color" content="#0d1626">
+<link rel="icon" href="../../icons/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/case.css">
+<link rel="stylesheet" href="../../css/transitions.css">
+<style>:root { --accent: #ff8fb8; --next: #ff6f91; }</style>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="case-page">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true">
+  <div class="tag" data-stage="1"><b>Акция</b>сезонное предложение</div>
+  <div class="tag" data-stage="2"><b>Услуга</b>врач или косметолог</div>
+  <div class="tag" data-stage="3"><b>Свободное окно</b>из расписания</div>
+  <div class="tag" data-stage="4"><b>Запись</b>день и время</div>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="../../" data-vt>Анель Ахметова</a>
+    <a class="top__back" href="../../#cases" data-vt>Все кейсы</a>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Главы кейса">
+  <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+  <button type="button" data-chap="0">Начало</button>
+  <button type="button" data-chap="1">Акция</button>
+  <button type="button" data-chap="2">Услуга</button>
+  <button type="button" data-chap="3">Время</button>
+  <button type="button" data-chap="4">Запись</button>
+</nav>
+
+<main>
+  <section class="chap chap--hero">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="case-kicker">Кейс 5 из 8. Медицинские центры и косметология</p>
+        <h1 class="case-title" style="view-transition-name: title-med">Клиника: запись на приём</h1>
+        <p class="case-lead">Агент рассказывает об акциях и услугах медицинских центров и косметологических клиник, отвечает на частые вопросы и записывает на приём.</p>
+        <dl class="case-meta">
+          <dt>Роль</dt><dd>сценарий, промпты, тесты</dd>
+          <dt>Стек</dt><dd>граф сценария, расписание</dd>
+          <dt>Языки</dt><dd>русский, казахский</dd>
+        </dl>
+        <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Акция</p>
+        <h2>Повод позвонить</h2>
+        <ul class="say">
+          <li class="bot"><span class="who">Агент</span>Здравствуйте! В этом месяце в клинике скидка на комплексное обследование. Рассказать?</li>
+          <li class="client"><span class="who">Клиент</span>А на чистку лица что-нибудь есть?</li>
+        </ul>
+        <p>Клиент часто спрашивает не о том, с чего начался звонок. Агент переключается на его вопрос.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Услуга</p>
+        <h2>Врач или косметолог</h2>
+        <ul class="chips"><li>Консультация врача</li><li>Анализы</li><li>УЗИ</li><li class="hit">Чистка лица</li><li>Уходовые процедуры</li></ul>
+        <p>Агент отвечает на частые вопросы: цена, длительность, подготовка.</p>
+        <p class="aside">Медицинских советов агент не даёт: такие вопросы переводит на консультацию специалиста.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Время</p>
+        <h2>Свободные окна</h2>
+        <p>Агент предлагает два ближайших свободных окна, а не всё расписание сразу.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Запись</p>
+        <h2>Запись подтверждена</h2>
+        <ul class="say">
+          <li class="bot"><span class="who">Агент</span>Записала вас на четверг, на десять утра. Адрес клиники отправим сообщением.</li>
+          <li class="client"><span class="who">Клиент</span>Спасибо!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="case-end">
+    <div class="wrap">
+      <p class="result">Запись на приём за один короткий звонок, без ожидания на линии.</p>
+      <p class="result-note">Названия клиник не указываю: проекты коммерческие.</p>
+      <a class="next" href="../flowers/" data-vt>
+        <small>Следующий кейс</small>
+        <strong>Магазин цветов</strong>
+      </a>
+      <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
+    </div>
+  </section>
+</main>
+
+<script src="../../js/nav.js"></script>
+<script type="module" src="../../js/cases/med.js"></script>
+</body>
+</html>
