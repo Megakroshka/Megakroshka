@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../../css/transitions.css">
 <style>:root { --accent: #8ef0cf; --next: #5fb8ff; }</style>
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body class="case-page">
 
@@ -38,26 +38,28 @@
   </div>
 </header>
 
-<nav class="rail" aria-hidden="true">
-  <span>Начало</span>
-  <span>Было</span>
-  <span>Узлы</span>
-  <span>Распределение</span>
-  <span>Проверка</span>
+<nav class="rail" aria-label="Главы кейса">
+  <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+  <button type="button" data-chap="0">Начало</button>
+  <button type="button" data-chap="1">Было</button>
+  <button type="button" data-chap="2">Узлы</button>
+  <button type="button" data-chap="3">Распределение</button>
+  <button type="button" data-chap="4">Проверка</button>
 </nav>
 
 <main>
   <section class="chap chap--hero">
     <div class="wrap">
       <div class="chap__text">
-        <p class="case-kicker">Кейс 3 из 4. Архитектура агентов</p>
-        <h1 class="case-title" style="view-transition-name: case-title">Из одного промпта в граф сценария</h1>
+        <p class="case-kicker">Кейс 7 из 8. Архитектура агентов</p>
+        <h1 class="case-title" style="view-transition-name: title-graf">Из одного промпта в граф сценария</h1>
         <p class="case-lead">Как я перестраиваю агентов, чтобы правка в одном месте не ломала другое.</p>
         <dl class="case-meta">
           <dt>Роль</dt><dd>проектирование сценариев</dd>
           <dt>Стек</dt><dd>граф диалога, код-узлы, Python</dd>
           <dt>Проверка</dt><dd>тестовые диалоги, логи звонков</dd>
         </dl>
+        <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
       </div>
     </div>
   </section>
