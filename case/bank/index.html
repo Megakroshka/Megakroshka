@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Банк: оператор получает сводку — кейс | Анель Ахметова</title>
-<meta name="description" content="Агенты предлагают кредиты и карты и возвращают клиентов, которые бросили оформление. Если клиент просит человека, оператор получает разговор уже разобранным.">
-<meta property="og:title" content="Банк: оператор получает сводку — кейс Анель Ахметовой">
-<meta property="og:description" content="Агенты предлагают кредиты и карты и возвращают клиентов, которые бросили оформление. Если клиент просит человека, оператор получает разговор уже разобранным.">
+<title>Банк: продажи и взыскание — кейс | Анель Ахметова</title>
+<meta name="description" content="Агенты предлагают кредиты и карты, возвращают клиентов к брошенной заявке и договариваются о платежах по просрочке. Если клиент просит человека, оператор получает разговор уже разобранным.">
+<meta property="og:title" content="Банк: продажи и взыскание — кейс Анель Ахметовой">
+<meta property="og:description" content="Агенты предлагают кредиты и карты, возвращают клиентов к брошенной заявке и договариваются о платежах по просрочке. Если клиент просит человека, оператор получает разговор уже разобранным.">
 <meta property="og:image" content="https://megakroshka.github.io/Megakroshka/img/Anel.jpg">
 <meta name="theme-color" content="#0d1626">
 <link rel="icon" href="../../icons/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -16,9 +16,9 @@
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="stylesheet" href="../../css/case.css">
 <link rel="stylesheet" href="../../css/transitions.css">
-<style>:root { --accent: #b69cff; --next: #8ef0cf; }</style>
+<style>:root { --accent: #b69cff; --next: #ff7a59; }</style>
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body class="case-page">
 
@@ -27,8 +27,9 @@
 <div class="tags" aria-hidden="true">
   <div class="tag" data-stage="1"><b>Продукт</b>условия кредита и карты</div>
   <div class="tag" data-stage="2"><b>Скоринг</b>статус из API банка</div>
-  <div class="tag" data-stage="3"><b>Перевод</b>вместе со сводкой</div>
-  <div class="tag" data-stage="4"><b>Оператор</b>видит суть разговора</div>
+  <div class="tag" data-stage="3"><b>Взыскание</b>дата и сумма платежа</div>
+  <div class="tag" data-stage="4"><b>Перевод</b>вместе со сводкой</div>
+  <div class="tag" data-stage="5"><b>Оператор</b>видит суть разговора</div>
 </div>
 
 <header class="top">
@@ -38,26 +39,29 @@
   </div>
 </header>
 
-<nav class="rail" aria-hidden="true">
-  <span>Начало</span>
-  <span>Предложение</span>
-  <span>Скоринг</span>
-  <span>Перевод</span>
-  <span>Сводка</span>
+<nav class="rail" aria-label="Главы кейса">
+  <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+  <button type="button" data-chap="0">Начало</button>
+  <button type="button" data-chap="1">Предложение</button>
+  <button type="button" data-chap="2">Скоринг</button>
+  <button type="button" data-chap="3">Взыскание</button>
+  <button type="button" data-chap="4">Перевод</button>
+  <button type="button" data-chap="5">Сводка</button>
 </nav>
 
 <main>
   <section class="chap chap--hero">
     <div class="wrap">
       <div class="chap__text">
-        <p class="case-kicker">Кейс 2 из 4. Голосовые агенты для банков</p>
-        <h1 class="case-title" style="view-transition-name: case-title">Банк: оператор получает сводку</h1>
-        <p class="case-lead">Агенты предлагают кредиты и карты и возвращают клиентов, которые бросили оформление. Если клиент просит человека, оператор получает разговор уже разобранным.</p>
+        <p class="case-kicker">Кейс 2 из 8. Голосовые агенты для банков</p>
+        <h1 class="case-title" style="view-transition-name: title-bank">Банк: продажи и взыскание</h1>
+        <p class="case-lead">Агенты предлагают кредиты и карты, возвращают клиентов к брошенной заявке и договариваются о платежах по просрочке. Если клиент просит человека, оператор получает разговор уже разобранным.</p>
         <dl class="case-meta">
           <dt>Роль</dt><dd>сценарии, промпты, участие в интеграции</dd>
           <dt>Стек</dt><dd>граф сценария, API банка</dd>
           <dt>Языки</dt><dd>русский, казахский</dd>
         </dl>
+        <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
       </div>
     </div>
   </section>
@@ -82,6 +86,21 @@
         <h2>Статус заявки из API</h2>
         <p>Агент узнаёт статус скоринга по API банка и не обещает того, что банк не одобрил.</p>
         <p class="aside">Что сказать при каждом статусе, решает код, а не модель.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Взыскание</p>
+        <h2>Договориться о платеже</h2>
+        <ul class="say">
+          <li class="bot"><span class="who">Агент</span>Здравствуйте! По вашему кредиту есть просрочка. Когда вам удобно внести платёж?</li>
+          <li class="client"><span class="who">Клиент</span>В пятницу смогу, после зарплаты.</li>
+          <li class="bot"><span class="who">Агент</span>Записала: платёж в пятницу.</li>
+        </ul>
+        <p>Агент спокойно напоминает о долге, договаривается о дате и сумме и записывает обещание клиента. Операторы подключаются к сложным случаям.</p>
+        <p class="aside">Тон вежливый и ровный: без давления и угроз, по правилам банка.</p>
       </div>
     </div>
   </section>
@@ -115,11 +134,11 @@
   </section>
   <section class="case-end">
     <div class="wrap">
-      <p class="result">Оператор сразу видит, что хочет клиент и на чём остановился разговор.</p>
+      <p class="result">Агент договаривается о платежах и продажах сам, а люди подключаются там, где они действительно нужны.</p>
       <p class="result-note">Названия банков не указываю: проекты коммерческие.</p>
-      <a class="next" href="../graf/" data-vt>
+      <a class="next" href="../avto/" data-vt>
         <small>Следующий кейс</small>
-        <strong>Из одного промпта в граф сценария</strong>
+        <strong>Подбор автомобиля</strong>
       </a>
       <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
     </div>
