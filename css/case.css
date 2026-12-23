@@ -72,7 +72,7 @@
 .code b { color: var(--accent); font-weight: 600; }
 .code i { color: var(--muted); font-style: normal; }
 
-/* Right rail with chapter names */
+/* Right rail: chapter buttons and the show button */
 .rail {
   position: fixed;
   right: clamp(1rem, 3vw, 2.5rem);
@@ -80,28 +80,60 @@
   transform: translateY(-50%);
   z-index: 10;
   display: grid;
-  gap: 0.9rem;
-  pointer-events: none;
+  justify-items: end;
+  gap: 0.35rem;
   transition: opacity .3s ease;
 }
-.rail span {
+.rail [data-chap] {
   position: relative;
+  font: inherit;
   font-size: 0.78rem;
   color: var(--muted);
-  padding-right: 1.1rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0.3rem 1.1rem 0.3rem 0.5rem;
   text-align: right;
   transition: color .3s ease;
 }
-.rail span::before, .rail span::after {
+.rail [data-chap]:hover { color: var(--ink); }
+.rail [data-chap]::before, .rail [data-chap]::after {
   content: "";
   position: absolute;
-  right: 0; top: 0.15rem;
+  right: 0; top: 0.42rem;
   width: 3px; height: 1rem;
   border-radius: 2px;
 }
-.rail span::before { background: rgb(255 255 255 / 0.15); }
-.rail span::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--fill, 0)); }
-.rail span.on { color: var(--ink); }
+.rail [data-chap]::before { background: rgb(255 255 255 / 0.15); }
+.rail [data-chap]::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--fill, 0)); }
+.rail [data-chap].on { color: var(--ink); }
+
+.show-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem 0.5rem 0.75rem;
+  margin-bottom: 0.6rem;
+  transition: transform .2s ease, filter .2s ease;
+}
+.show-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.show-btn i {
+  width: 0; height: 0;
+  border-left: 8px solid currentColor;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.show-btn[aria-pressed="true"] i { width: 8px; height: 10px; border: 0; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.chap--hero .show-btn { font-size: 1rem; padding: 0.85rem 1.4rem 0.85rem 1.15rem; margin: 2rem 0 0; }
+.showing .rail .show-btn { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
 
 .case-page .tag::after { background: var(--accent); }
 .case-page .tag b { color: var(--accent); }
@@ -149,3 +181,53 @@
   .case-meta { grid-template-columns: 1fr; }
   .case-meta dd { grid-row: auto; margin-bottom: 0.6rem; }
 }
+
+/* Garage panel (car case): pick a car or let the garage pick */
+.garage {
+  position: fixed;
+  left: 50%;
+  bottom: 1.4rem;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: min(560px, calc(100% - 2rem));
+  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  background: rgb(13 22 38 / 0.82);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px -20px rgb(0 0 0 / 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 24px);
+  transition: opacity .35s ease, transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.garage.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.past-chapters .garage { opacity: 0; pointer-events: none; }
+.garage__body { flex: 1; min-width: 0; }
+.garage__mode { margin: 0; font-size: 0.75rem; color: var(--muted); }
+.garage__name { margin: 0.1rem 0 0.5rem; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.garage__stats { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.8rem; margin: 0 0 0.6rem; font-size: 0.75rem; align-items: center; }
+.garage__stats dt { color: var(--muted); }
+.garage__stats dd { margin: 0; height: 5px; border-radius: 3px; background: rgb(255 255 255 / 0.1); overflow: hidden; }
+.garage__stats i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .6s cubic-bezier(.2, .7, .2, 1); }
+.garage__list { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.garage__list button {
+  font: inherit; font-size: 0.74rem; cursor: pointer;
+  color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.6rem;
+}
+.garage__list button:hover { color: var(--ink); border-color: rgb(255 255 255 / 0.3); }
+.garage__list button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.garage__arrow {
+  flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  font: 700 1.4rem/1 var(--font); cursor: pointer;
+  color: var(--ink); background: rgb(255 255 255 / 0.06); border: 1px solid var(--line);
+  transition: background .2s ease, border-color .2s ease;
+}
+.garage__arrow:hover { background: color-mix(in srgb, var(--accent) 25%, transparent); border-color: var(--accent); }
+
+.credits{margin-top:2.5rem;font-size:.8rem;color:var(--muted, #8b96ad);max-width:60ch}
+.credits a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+body.dragging { cursor: grabbing !important; user-select: none; }

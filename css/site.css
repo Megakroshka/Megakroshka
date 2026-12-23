@@ -376,3 +376,31 @@ main, .top, .contacts { position: relative; z-index: 3; }
 }
 
 .case__open { margin-top: 2rem; }
+
+/* Case cards */
+.case-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; perspective: 1000px; }
+.case-card {
+  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 15rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+  border-radius: 18px;
+  text-decoration: none;
+  background:
+    radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    var(--bg-2);
+  border: 1px solid var(--line);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.case-card::before { content: ""; position: absolute; left: 1.4rem; top: 0; width: 42px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+.case-card:hover, .case-card:focus-visible { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 45%, transparent); }
+.case-card__kind { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.7rem; }
+.case-card h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 0.7rem; transform: translateZ(30px); }
+.case-card p { margin: 0 0 1.2rem; color: #c7d0e0; font-size: 0.95rem; line-height: 1.5; }
+.case-card__go { margin-top: auto; font-weight: 600; font-size: 0.92rem; color: var(--accent); }
+.reduce .case-card { transform: none !important; }
