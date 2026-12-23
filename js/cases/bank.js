@@ -88,6 +88,81 @@ run(({ THREE, scene, accent }) => {
   panel.lookAt(26, 5, 6);
   scene.add(panel);
 
+
+  // Collections, drawn in light like the rest of the case: a wireframe bank receives a stream
+  // of glowing $ and ₸ notes and coins; bundles of notes pile up in front of it.
+  const add = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide };
+  // Textured light: the page canvas is transparent, so additive black would paint dark squares.
+  // Use the texture's brightness as its alpha instead.
+  const lit = (map, extra = {}) => new THREE.MeshBasicMaterial({ map, alphaMap: map, transparent: true, depthWrite: false, side: THREE.DoubleSide, ...extra });
+  const vault = new THREE.Group();
+  vault.position.set(-6, -1.5, -20);
+  const wire = new THREE.LineBasicMaterial({ color: 0xc7d0e0, transparent: true, opacity: 0.85 });
+  const fill = new THREE.MeshBasicMaterial({ color: accent, opacity: 0.05, ...add });
+  const part = (geo, x, y, z) => {
+    const g = new THREE.Group();
+    g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), wire), new THREE.Mesh(geo, fill));
+    g.position.set(x, y, z);
+    vault.add(g);
+    return g;
+  };
+  part(new THREE.BoxGeometry(9, 0.6, 5), 0, 0.3, 0);
+  part(new THREE.BoxGeometry(8.6, 0.3, 4.6), 0, 0.75, 0.1);
+  part(new THREE.BoxGeometry(9.4, 0.5, 5.2), 0, 5.2, 0);
+  const roofGeo = new THREE.CylinderGeometry(3.3, 3.3, 9.4, 3, 1);
+  roofGeo.rotateZ(Math.PI / 2); roofGeo.scale(1, 0.45, 0.8);
+  part(roofGeo, 0, 6.35, 0);
+  for (let k = 0; k < 5; k++) part(new THREE.CylinderGeometry(0.32, 0.36, 4.2, 10), -3.4 + k * 1.7, 3.0, 1.6);
+  // Big glowing ₸ on the pediment
+  const signTex = new THREE.CanvasTexture(coinLine('₸', '#8ef0cf'));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), lit(signTex));
+  sign.position.set(0, 6.4, 2.35);
+  vault.add(sign);
+  const door = glowSprite(THREE, accent, 5);
+  door.position.set(0, 2.2, 2.2);
+  vault.add(door);
+  scene.add(vault);
+
+  // Notes and coins are line-art textures on light-emitting planes.
+  const usdTex = new THREE.CanvasTexture(noteLine('usd')), kztTex = new THREE.CanvasTexture(noteLine('kzt'));
+  const noteGeo = new THREE.PlaneGeometry(2.3, 1.0);
+  const coinGeo = new THREE.PlaneGeometry(0.9, 0.9);
+  const nCoins = 40;
+  const coinsT = new THREE.InstancedMesh(coinGeo, lit(new THREE.CanvasTexture(coinLine('₸', '#ffd27a'))), nCoins / 2);
+  const coinsU = new THREE.InstancedMesh(coinGeo, lit(new THREE.CanvasTexture(coinLine('$', '#ffd27a'))), nCoins / 2);
+  const coins = { setMatrixAt: (k, m) => (k % 2 ? coinsT : coinsU).setMatrixAt(k >> 1, m), instanceMatrix: {} };
+  Object.defineProperty(coins.instanceMatrix, 'needsUpdate', { set: v => { coinsT.instanceMatrix.needsUpdate = v; coinsU.instanceMatrix.needsUpdate = v; } });
+  scene.add(coinsT, coinsU);
+  const nNotes = 36;
+  const usdNotes = new THREE.InstancedMesh(noteGeo, lit(usdTex), nNotes / 2);
+  const kztNotes = new THREE.InstancedMesh(noteGeo, lit(kztTex), nNotes / 2);
+  scene.add(usdNotes, kztNotes);
+  const source = new THREE.Vector3(8, 1, -27);
+  const sink = new THREE.Vector3(-6, 0.9, -17.6);
+  const flowSeed = Array.from({ length: nCoins + nNotes }, () => [Math.random(), (Math.random() - 0.5) * 3, Math.random() * 6]);
+  // Bundles: wire boxes with a lit note on top and a band across.
+  const bundleGeo = new THREE.BoxGeometry(1.9, 0.82, 0.22);
+  const bandGeo = new THREE.PlaneGeometry(0.3, 0.84);
+  const bandMat = new THREE.MeshBasicMaterial({ color: 0xffffff, opacity: 0.35, ...add });
+  const stack = [];
+  for (let k = 0; k < 15; k++) {
+    const b = new THREE.Group();
+    const usd = k % 2 === 0;
+    b.add(new THREE.LineSegments(new THREE.EdgesGeometry(bundleGeo), new THREE.LineBasicMaterial({ color: usd ? 0x7ee0a1 : 0x6fd6e8, transparent: true, opacity: 0.9 })));
+    for (let l = 0; l < 3; l++) {
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.82), lit(usd ? usdTex : kztTex, { opacity: l === 2 ? 1 : 0.25 }));
+      face.position.z = -0.1 + l * 0.1 + 0.011;
+      b.add(face);
+    }
+    const bandM = new THREE.Mesh(bandGeo, bandMat); bandM.position.z = 0.115; b.add(bandM);
+    b.rotation.x = -Math.PI / 2;
+    const col = k % 3, row = Math.floor(k / 3);
+    b.position.set(-1.6 + col * 2.0, -1.35 + row * 0.23, -15.6 + (row % 2) * 0.25);
+    b.rotation.z = (Math.random() - 0.5) * 0.12;
+    scene.add(b);
+    stack.push(b);
+  }
+  const dummy = new THREE.Object3D();
   const tmp = new THREE.Vector3();
   let packetPos = curve.getPoint(0);
 
@@ -96,6 +171,7 @@ run(({ THREE, scene, accent }) => {
       { pos: [9, 2.5, 18], look: [-6.5, 0, 0] },
       { pos: [-3, 1.5, 13], look: [-3.5, 0, 0] },
       { pos: [5, 2, 21], look: [-5, 0, 0] },
+      { pos: [10, 7, -1], look: [-10.5, 1.5, -19.5] },
       { pos: [12, 9, 22], look: [9, 1.5, -4] },
       { pos: [27, 5, 7], look: [14, 2.5, -6] },
     ],
@@ -103,10 +179,36 @@ run(({ THREE, scene, accent }) => {
       null,
       new THREE.Vector3(0, 3.2, 0),
       new THREE.Vector3(0, 7.2, 0),
+      new THREE.Vector3(-6, 8.6, -20),
       () => packetPos.clone().add(new THREE.Vector3(0, 0.9, 0)),
       new THREE.Vector3(15.5, 5.8, -6.5),
     ],
-    update(t, s) {
+    update(t, raw) {
+      // Collections chapter sits between scoring and handoff: the older timeline pauses there.
+      const s = raw <= 2.2 ? raw : raw < 3.2 ? 2.2 : raw - 1;
+      const fCol = band(raw, 2.45, 2.9) * (1 - band(raw, 3.45, 3.85));
+      vault.scale.setScalar(0.6 + 0.4 * fCol);
+      vault.visible = fCol > 0.01;
+      door.material.opacity = fCol * (0.5 + 0.25 * Math.sin(t * 3));
+      for (let k = 0; k < nCoins + nNotes; k++) {
+        const [off, side, spin] = flowSeed[k];
+        const u = (t * 0.22 + off) % 1;
+        dummy.position.lerpVectors(source, sink, u);
+        dummy.position.y += Math.sin(u * Math.PI) * 5 + Math.sin(t * 2 + spin) * 0.2;
+        dummy.position.z += side * Math.sin(u * Math.PI);
+        if (k < nCoins) dummy.rotation.set(t * 2 + spin, t * 1.5 + spin, spin);
+        else dummy.rotation.set(-0.9 + Math.sin(t * 1.3 + spin) * 0.5, spin + Math.sin(t * 0.7 + spin) * 0.6, Math.sin(t * 1.1 + spin) * 0.3);
+        dummy.scale.setScalar(fCol * Math.min(1, Math.sin(u * Math.PI) * 3));
+        dummy.updateMatrix();
+        if (k < nCoins) coins.setMatrixAt(k, dummy.matrix);
+        else { const n = k - nCoins; (n % 2 ? kztNotes : usdNotes).setMatrixAt(n >> 1, dummy.matrix); }
+      }
+      coins.instanceMatrix.needsUpdate = true;
+      usdNotes.instanceMatrix.needsUpdate = true;
+      kztNotes.instanceMatrix.needsUpdate = true;
+      const grown = band(raw, 2.6, 3.3) * stack.length;
+      stack.forEach((b, k) => { const g = Math.min(1, Math.max(0, grown - k)); b.scale.setScalar(Math.max(0.001, g * fCol)); b.visible = g * fCol > 0.01; });
+
       // Card motion: gentle float, turns toward the viewer, then steps aside at handoff.
       const fHand = band(s, 2.3, 3.0);
       card.rotation.y = -0.5 + Math.sin(t * 0.4) * 0.12 + band(s, 0.3, 1.2) * 0.6 - fHand * 0.3;
@@ -118,7 +220,7 @@ run(({ THREE, scene, accent }) => {
       const fill = band(s, 1.5, 2.2) * filled;
       ring.rotation.z = (1 - fRing) * 0.6;
       ring.scale.setScalar(0.85 + 0.15 * fRing);
-      const ringOut = 1 - band(s, 2.6, 3.2);
+      const ringOut = (1 - band(s, 2.6, 3.2)) * (1 - fCol);
       segMats.forEach((m, i) => {
         const on = i / segs < fill;
         m.color.set(on ? accent : 0x2a3550);
@@ -215,5 +317,59 @@ function panelFace(accent) {
     g.fillStyle = i === 0 ? accent : '#e8edf7';
     g.fillText(v, 270, y);
   });
+  return c;
+}
+
+// Line-art notes for an additive (light) material: black background stays invisible.
+function noteLine(kind) {
+  const W = 1024, H = 445;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const usd = kind === 'usd';
+  const ink = usd ? '#a8f5c4' : '#9be8f5', ink2 = usd ? '#5fbf86' : '#f0b75a';
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  g.fillStyle = usd ? 'rgba(126,224,161,.28)' : 'rgba(111,214,232,.28)'; g.fillRect(16, 16, W - 32, H - 32);
+  g.strokeStyle = ink; g.lineWidth = 14; g.strokeRect(16, 16, W - 32, H - 32);
+  g.lineWidth = 4; g.strokeRect(40, 40, W - 80, H - 80);
+  g.strokeStyle = ink2; g.lineWidth = 3; g.globalAlpha = 0.9;
+  for (let k = 0; k < 10; k++) {
+    g.beginPath();
+    for (let x = 40; x <= W - 40; x += 6) { const y = H / 2 + Math.sin(x / 40 + k * 0.6) * (40 + k * 12); x > 40 ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  const cx = usd ? W / 2 : W * 0.66, cy = H / 2;
+  g.fillStyle = '#000'; g.beginPath(); g.ellipse(cx, cy, 118, 150, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = ink; g.lineWidth = 5; g.stroke();
+  g.lineWidth = 1.5;
+  for (let k = 0; k < 24; k++) { g.beginPath(); g.ellipse(cx, cy, 96, 34, k * Math.PI / 24, 0, Math.PI * 2); g.stroke(); }
+  g.fillStyle = '#000'; g.beginPath(); g.arc(cx, cy, 70, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '900 130px Georgia, serif'; g.fillText(usd ? '$' : '₸', cx, cy + 6);
+  g.fillStyle = ink;
+  const big = usd ? '100' : '10 000';
+  g.font = `900 ${usd ? 112 : 86}px Georgia, serif`;
+  g.textAlign = 'left'; g.fillText(big, 64, 104);
+  g.textAlign = 'right'; g.fillText(big, W - 64, H - 96);
+  g.font = '700 30px Georgia, serif'; g.textAlign = 'left';
+  g.fillText(usd ? 'ONE HUNDRED DOLLARS' : 'ОН МЫҢ ТЕҢГЕ', 64, H - 70);
+  if (!usd) { g.font = '900 160px Georgia, serif'; g.fillText('₸', 80, H / 2 + 20); }
+  return c;
+}
+
+function coinLine(sym, ink) {
+  const S = 256;
+  const c = document.createElement('canvas'); c.width = S; c.height = S;
+  const g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, S, S);
+  const r = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+  r.addColorStop(0, 'rgba(255,210,122,.45)'); r.addColorStop(0.85, 'rgba(255,210,122,.2)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = r; g.fillRect(0, 0, S, S);
+  g.strokeStyle = ink; g.lineWidth = 8;
+  g.beginPath(); g.arc(S / 2, S / 2, S * 0.44, 0, Math.PI * 2); g.stroke();
+  g.lineWidth = 3;
+  g.beginPath(); g.arc(S / 2, S / 2, S * 0.36, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = ink; g.font = '900 140px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(sym, S / 2, S / 2 + 8);
   return c;
 }
