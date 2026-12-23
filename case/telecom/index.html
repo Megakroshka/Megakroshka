@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сотовая связь: тарифы и акции — кейс | Анель Ахметова</title>
+<meta name="description" content="Агент рассказывает об акциях, подбирает тариф под то, как клиент пользуется связью, предлагает дополнительные услуги и принимает заявку на подключение.">
+<meta property="og:title" content="Сотовая связь: тарифы и акции — кейс Анель Ахметовой">
+<meta property="og:description" content="Агент рассказывает об акциях, подбирает тариф под то, как клиент пользуется связью, предлагает дополнительные услуги и принимает заявку на подключение.">
+<meta property="og:image" content="https://megakroshka.github.io/Megakroshka/img/Anel.jpg">
+<meta name="theme-color" content="#0d1626">
+<link rel="icon" href="../../icons/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/case.css">
+<link rel="stylesheet" href="../../css/transitions.css">
+<style>:root { --accent: #f7d154; --next: #ff8fb8; }</style>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="case-page">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true">
+  <div class="tag" data-stage="1"><b>Акция</b>одно предложение за звонок</div>
+  <div class="tag" data-stage="2"><b>Тариф</b>по привычкам клиента</div>
+  <div class="tag" data-stage="3"><b>Услуги</b>по ситуации</div>
+  <div class="tag" data-stage="4"><b>Заявка</b>на подключение</div>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="../../" data-vt>Анель Ахметова</a>
+    <a class="top__back" href="../../#cases" data-vt>Все кейсы</a>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Главы кейса">
+  <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+  <button type="button" data-chap="0">Начало</button>
+  <button type="button" data-chap="1">Акция</button>
+  <button type="button" data-chap="2">Тариф</button>
+  <button type="button" data-chap="3">Услуги</button>
+  <button type="button" data-chap="4">Заявка</button>
+</nav>
+
+<main>
+  <section class="chap chap--hero">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="case-kicker">Кейс 4 из 8. Голосовой агент оператора связи</p>
+        <h1 class="case-title" style="view-transition-name: title-telecom">Сотовая связь: тарифы и акции</h1>
+        <p class="case-lead">Агент рассказывает об акциях, подбирает тариф под то, как клиент пользуется связью, предлагает дополнительные услуги и принимает заявку на подключение.</p>
+        <dl class="case-meta">
+          <dt>Роль</dt><dd>сценарий, промпты, тесты</dd>
+          <dt>Стек</dt><dd>граф сценария, справочник тарифов</dd>
+          <dt>Языки</dt><dd>русский, казахский</dd>
+        </dl>
+        <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Акция</p>
+        <h2>Короткое предложение</h2>
+        <ul class="say">
+          <li class="bot"><span class="who">Агент</span>Здравствуйте! Сейчас действует акция на домашний интернет. Рассказать подробнее?</li>
+          <li class="client"><span class="who">Клиент</span>Ну давайте, только быстро.</li>
+        </ul>
+        <p>Агент не зачитывает рекламу: одна мысль, вопрос и пауза для ответа.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Тариф</p>
+        <h2>Тариф под привычки</h2>
+        <ul class="chips"><li>Минуты</li><li class="hit">Гигабайты</li><li>Роуминг</li><li class="hit">Домашний интернет</li></ul>
+        <p>Агент спрашивает, как клиент пользуется связью, и сравнивает тарифы по справочнику, а не по памяти модели.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Услуги</p>
+        <h2>Дополнительные услуги</h2>
+        <p>Если по ответам видно, что услуга пригодится, агент предлагает одну. Отказ — и разговор идёт дальше без уговоров.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Заявка</p>
+        <h2>Заявка на подключение</h2>
+        <pre class="code">{
+  <b>"service"</b>: "домашний интернет",
+  <b>"tariff"</b>: "выбранный тариф",
+  <b>"callback"</b>: "завтра после 18:00"
+}</pre>
+        <p>Заявка уходит оператору в готовом виде. Поля для примера.</p>
+      </div>
+    </div>
+  </section>
+  <section class="case-end">
+    <div class="wrap">
+      <p class="result">Клиент слышит одно понятное предложение, а оператор получает готовую заявку.</p>
+      <p class="result-note">Название оператора не указываю: проект коммерческий.</p>
+      <a class="next" href="../med/" data-vt>
+        <small>Следующий кейс</small>
+        <strong>Клиника: запись на приём</strong>
+      </a>
+      <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
+    </div>
+  </section>
+</main>
+
+<script src="../../js/nav.js"></script>
+<script type="module" src="../../js/cases/telecom.js"></script>
+</body>
+</html>
