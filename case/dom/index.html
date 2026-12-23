@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="../../css/transitions.css">
 <style>:root { --accent: #ffb066; --next: #b69cff; }</style>
 <script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body class="case-page">
 
@@ -38,26 +38,28 @@
   </div>
 </header>
 
-<nav class="rail" aria-hidden="true">
-  <span>Начало</span>
-  <span>Было</span>
-  <span>Разговор</span>
-  <span>Запрос</span>
-  <span>Ответ</span>
+<nav class="rail" aria-label="Главы кейса">
+  <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+  <button type="button" data-chap="0">Начало</button>
+  <button type="button" data-chap="1">Было</button>
+  <button type="button" data-chap="2">Разговор</button>
+  <button type="button" data-chap="3">Запрос</button>
+  <button type="button" data-chap="4">Ответ</button>
 </nav>
 
 <main>
   <section class="chap chap--hero">
     <div class="wrap">
       <div class="chap__text">
-        <p class="case-kicker">Кейс 1 из 4. Голосовой агент, недвижимость</p>
-        <h1 class="case-title" style="view-transition-name: case-title">Агент подбора жилья</h1>
+        <p class="case-kicker">Кейс 1 из 8. Голосовой агент, недвижимость</p>
+        <h1 class="case-title" style="view-transition-name: title-dom">Агент подбора жилья</h1>
         <p class="case-lead">Звонит клиенту, узнаёт город, район, комнаты и бюджет и называет только те жилые комплексы, которые сейчас в продаже.</p>
         <dl class="case-meta">
           <dt>Роль</dt><dd>сценарий, промпты, интеграция</dd>
           <dt>Стек</dt><dd>граф сценария, Python, REST API</dd>
           <dt>Языки</dt><dd>русский, казахский</dd>
         </dl>
+        <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
       </div>
     </div>
   </section>
@@ -120,7 +122,7 @@
       <p class="result-note">Перед каждой выкладкой сценарий проходит набор тестовых диалогов, а после — разбор реальных звонков.</p>
       <a class="next" href="../bank/" data-vt>
         <small>Следующий кейс</small>
-        <strong>Банк: оператор получает сводку</strong>
+        <strong>Банк: продажи и взыскание</strong>
       </a>
       <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
     </div>
