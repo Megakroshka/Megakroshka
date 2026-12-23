@@ -146,57 +146,57 @@
 <section class="cases" id="cases">
   <div class="wrap">
     <h2>Кейсы</h2>
-    <p class="section-lead">Коммерческие проекты, поэтому без названий клиентов и без кода.</p>
-
-    <div class="tabs" role="tablist" aria-label="Кейсы">
-      <button role="tab" aria-selected="true" aria-controls="case-0" id="tab-0">Подбор жилья</button>
-      <button role="tab" aria-selected="false" aria-controls="case-1" id="tab-1" tabindex="-1">Банк</button>
-      <button role="tab" aria-selected="false" aria-controls="case-2" id="tab-2" tabindex="-1">Граф сценария</button>
-      <button role="tab" aria-selected="false" aria-controls="case-3" id="tab-3" tabindex="-1">Telegram-бот</button>
-    </div>
-
-    <article class="case" role="tabpanel" id="case-0" aria-labelledby="tab-0">
-      <h3 style="view-transition-name: case-title">Агент подбора жилья: API вместо базы знаний</h3>
-      <div class="pipe" data-nodes="Клиент|Агент|Код на Python|API портала|Ответ"></div>
-      <dl>
-        <dt>Задача</dt><dd>Агент подбирал жилые комплексы по базе знаний (RAG) и иногда называл объекты, которых нет в продаже.</dd>
-        <dt>Решение</dt><dd>Убрала базу знаний и подключила API портала недвижимости. Город, район, комнаты и бюджет агент собирает в разговоре, код приводит их к параметрам запроса и сам делает запрос. На один подбор не больше трёх запросов.</dd>
-        <dt>Результат</dt><dd>Агент называет только объекты из ответа API и не может выдумать комплекс.</dd>
-      </dl>
-      <a class="btn case__open" href="case/dom/" data-vt>Открыть кейс</a>
-    </article>
-
-    <article class="case" role="tabpanel" id="case-1" aria-labelledby="tab-1" hidden>
-      <h3 style="view-transition-name: case-title">Банковские агенты: перевод на оператора со сводкой</h3>
-      <div class="pipe" data-nodes="Клиент|Агент|Сводка разговора|API банка|Оператор"></div>
-      <dl>
-        <dt>Задача</dt><dd>Агенты предлагают кредиты и карты и дожимают клиентов, которые не закончили оформление. Когда клиент просит живого человека, оператор не должен начинать с нуля.</dd>
-        <dt>Решение</dt><dd>Участвовала в интеграции с API банка: при переводе агент отправляет сводку разговора в формате банка, а по API проверяется статус скоринга.</dd>
-        <dt>Результат</dt><dd>Оператор сразу видит, что хочет клиент и на чём остановился разговор.</dd>
-      </dl>
-      <a class="btn case__open" href="case/bank/" data-vt>Открыть кейс</a>
-    </article>
-
-    <article class="case" role="tabpanel" id="case-2" aria-labelledby="tab-2" hidden>
-      <h3 style="view-transition-name: case-title">Из одного длинного промпта в граф сценария</h3>
-      <div class="pipe" data-nodes="Монолитный промпт|Узлы диалога|Код-узлы|Тесты диалогов|Релиз"></div>
-      <dl>
-        <dt>Задача</dt><dd>Первые агенты жили в одном большом промпте. Правка одного места ломала другое, а чем длиннее текст, тем хуже модель держала правила.</dd>
-        <dt>Решение</dt><dd>Разбила диалог на узлы с короткими промптами и условиями перехода, решения вынесла в код. Перед релизом гоняю набор тестовых диалогов и разбираю логи звонков своими скриптами.</dd>
-        <dt>Результат</dt><dd>Поведение стало предсказуемым, правки точечными.</dd>
-      </dl>
-      <a class="btn case__open" href="case/graf/" data-vt>Открыть кейс</a>
-    </article>
-
-    <article class="case" role="tabpanel" id="case-3" aria-labelledby="tab-3" hidden>
-      <h3 style="view-transition-name: case-title">Telegram-бот для каталога товаров</h3>
-      <div class="pipe" data-nodes="Telegram|Бот|FastAPI|MySQL"></div>
-      <dl>
-        <dt>Что это</dt><dd>Пет-проект: бот ведёт пользователя диалогом по каталогу, бэкенд на FastAPI, база MySQL через SQLAlchemy. Бот, API и база в отдельных контейнерах, поднимаются одной командой Docker Compose.</dd>
-        <dt>Код</dt><dd><a class="link" href="https://github.com/Megakroshka/FastAPITgBot" target="_blank" rel="noopener">github.com/Megakroshka/FastAPITgBot</a></dd>
-      </dl>
-      <a class="btn case__open" href="case/bot/" data-vt>Открыть кейс</a>
-    </article>
+    <p class="section-lead">У каждого кейса своя страница с 3D-сценой и показом. Проекты коммерческие, поэтому без названий клиентов.</p>
+    <ul class="case-grid">
+      <li><a class="case-card" href="case/dom/" data-vt style="--accent: #ffb066">
+        <span class="case-card__kind">Голосовой агент, недвижимость</span>
+        <h3 style="view-transition-name: title-dom">Агент подбора жилья</h3>
+        <p>Подбор жилых комплексов через API портала вместо базы знаний: агент не выдумывает объекты.</p>
+        <span class="case-card__go">Открыть кейс</span>
+      </a></li>
+      <li><a class="case-card" href="case/bank/" data-vt style="--accent: #b69cff">
+        <span class="case-card__kind">Голосовые агенты для банков</span>
+        <h3 style="view-transition-name: title-bank">Банк: продажи и взыскание</h3>
+        <p>Продажи кредитов и карт, взыскание просрочки, перевод на оператора со сводкой.</p>
+        <span class="case-card__go">Открыть кейс</span>
+      </a></li>
+      <li><a class="case-card" href="case/avto/" data-vt style="--accent: #ff7a59">
+        <span class="case-card__kind">Голосовой агент автосалона</span>
+        <h3 style="view-transition-name: title-avto">Подбор автомобиля</h3>
+        <p>Toyota Prius и Kia Sportage: подбор по бюджету и типу двигателя, ответы по комплектациям, тест-драйв.</p>
+        <span class="case-card__go">Открыть кейс</span>
+      </a></li>
+      <li><a class="case-card" href="case/telecom/" data-vt style="--accent: #f7d154">
+        <span class="case-card__kind">Голосовой агент оператора связи</span>
+        <h3 style="view-transition-name: title-telecom">Сотовая связь: тарифы и акции</h3>
+        <p>Акции, подбор тарифа, дополнительные услуги и заявка на подключение.</p>
+        <span class="case-card__go">Открыть кейс</span>
+      </a></li>
+      <li><a class="case-card" href="case/med/" data-vt style="--accent: #ff8fb8">
+        <span class="case-card__kind">Медицинские центры и косметология</span>
+        <h3 style="view-transition-name: title-med">Клиника: запись на приём</h3>
+        <p>Акции и услуги клиник и косметологии, ответы на частые вопросы, запись на приём.</p>
+        <span class="case-card__go">Открыть кейс</span>
+      </a></li>
+      <li><a class="case-card" href="case/flowers/" data-vt style="--accent: #ff6f91">
+        <span class="case-card__kind">Тестирование агента</span>
+        <h3 style="view-transition-name: title-flowers">Магазин цветов</h3>
+        <p>Заказ букета голосом: повод, выбор цветов, доставка. Тестировала сценарий перед запуском.</p>
+        <span class="case-card__go">Открыть кейс</span>
+      </a></li>
+      <li><a class="case-card" href="case/graf/" data-vt style="--accent: #8ef0cf">
+        <span class="case-card__kind">Архитектура агентов</span>
+        <h3 style="view-transition-name: title-graf">Из одного промпта в граф сценария</h3>
+        <p>Как один длинный промпт превращается в граф из коротких узлов и код-узлов.</p>
+        <span class="case-card__go">Открыть кейс</span>
+      </a></li>
+      <li><a class="case-card" href="case/bot/" data-vt style="--accent: #5fb8ff">
+        <span class="case-card__kind">Пет-проект</span>
+        <h3 style="view-transition-name: title-bot">Telegram-бот для каталога</h3>
+        <p>Бот по каталогу товаров: FastAPI, MySQL, три контейнера в Docker Compose.</p>
+        <span class="case-card__go">Открыть кейс</span>
+      </a></li>
+    </ul>
   </div>
 </section>
 
@@ -278,7 +278,6 @@
       <li><a class="link" href="https://www.linkedin.com/in/anel-akhmetova/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a class="link" href="https://github.com/Megakroshka" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
-    <p class="contacts__old"><a href="kopiya/">Старая версия сайта</a></p>
   </div>
 </footer>
 
