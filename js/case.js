@@ -10,10 +10,11 @@ export function run(build) {
   const reduce = root.classList.contains('reduce');
   const canvas = document.getElementById('scene');
   const chaps = [...document.querySelectorAll('.chap')];
-  const railItems = [...document.querySelectorAll('.rail span')];
+  const railItems = [...document.querySelectorAll('.rail [data-chap]')];
   const tags = [...document.querySelectorAll('.tag[data-stage]')];
 
   initChapters(chaps, reduce);
+  initShow(chaps, railItems, reduce);
 
   let renderer;
   try {
@@ -123,6 +124,84 @@ export function run(build) {
       railItems.forEach((el, k) => { el.style.setProperty('--fill', k <= s ? 1 : 0); el.classList.toggle('on', k === s); });
     }, { passive: true });
   }
+}
+
+// Show mode: like a presentation, the page scrolls itself chapter by chapter.
+// Any wheel, touch or key press hands control back to the visitor.
+function initShow(chaps, railItems, reduce) {
+  const btns = [...document.querySelectorAll('[data-show]')];
+  const end = document.querySelector('.case-end');
+  let playing = false, timer = 0, raf = 0;
+
+  const centerOf = el => el.getBoundingClientRect().top + scrollY + el.offsetHeight / 2 - innerHeight / 2;
+  const current = () => {
+    const mid = scrollY + innerHeight / 2;
+    let idx = 0;
+    chaps.forEach((c, i) => { if (c.getBoundingClientRect().top + scrollY <= mid) idx = i; });
+    return idx;
+  };
+
+  function glide(y, dur, done) {
+    cancelAnimationFrame(raf);
+    const from = scrollY, t0 = performance.now();
+    if (reduce || dur === 0) { scrollTo({ top: y, behavior: 'instant' }); done && done(); return; }
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      scrollTo({ top: from + (y - from) * e, behavior: 'instant' });
+      if (k < 1) raf = requestAnimationFrame(step); else done && done();
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  function setUI() {
+    document.documentElement.classList.toggle('showing', playing);
+    btns.forEach(b => {
+      b.setAttribute('aria-pressed', playing);
+      const label = b.querySelector('[data-label]') || b;
+      label.textContent = playing ? 'Пауза' : (b.dataset.idle || 'Смотреть показ');
+    });
+  }
+
+  function next() {
+    if (!playing) return;
+    const i = current() + 1;
+    if (i >= chaps.length) {
+      glide(end.getBoundingClientRect().top + scrollY - 40, 2000, stop);
+      return;
+    }
+    glide(centerOf(chaps[i]), 2200, () => { timer = setTimeout(next, 3400); });
+  }
+
+  function play() {
+    playing = true;
+    setUI();
+    if (end && end.getBoundingClientRect().top < innerHeight * 0.6) {
+      glide(0, 1600, () => { timer = setTimeout(next, 1200); });
+    } else next();
+  }
+
+  function stop() {
+    playing = false;
+    clearTimeout(timer);
+    cancelAnimationFrame(raf);
+    setUI();
+  }
+
+  btns.forEach(b => {
+    b.dataset.idle = (b.querySelector('[data-label]') || b).textContent;
+    b.addEventListener('click', () => (playing ? stop() : play()));
+  });
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, e => {
+    if (!playing) return;
+    if (ev === 'keydown' && (e.target.closest && e.target.closest('[data-show]'))) return;
+    stop();
+  }, { passive: true }));
+
+  railItems.forEach(b => b.addEventListener('click', () => {
+    stop();
+    glide(centerOf(chaps[+b.dataset.chap]), 1200);
+  }));
 }
 
 function initChapters(chaps, reduce) {
