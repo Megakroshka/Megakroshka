@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Магазин цветов — кейс | Анель Ахметова</title>
+<meta name="description" content="Агент принимает заказ: узнаёт повод, помогает выбрать цветы, собирает букет и оформляет доставку. Я тестировала этот сценарий перед запуском.">
+<meta property="og:title" content="Магазин цветов — кейс Анель Ахметовой">
+<meta property="og:description" content="Агент принимает заказ: узнаёт повод, помогает выбрать цветы, собирает букет и оформляет доставку. Я тестировала этот сценарий перед запуском.">
+<meta property="og:image" content="https://megakroshka.github.io/Megakroshka/img/Anel.jpg">
+<meta name="theme-color" content="#0d1626">
+<link rel="icon" href="../../icons/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/case.css">
+<link rel="stylesheet" href="../../css/transitions.css">
+<style>:root { --accent: #ff6f91; --next: #8ef0cf; }</style>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="case-page">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true">
+  <div class="tag" data-stage="1"><b>Повод</b>кому и зачем</div>
+  <div class="tag" data-stage="2"><b>Цветы</b>из того, что есть</div>
+  <div class="tag" data-stage="3"><b>Букет</b>состав и размер</div>
+  <div class="tag" data-stage="4"><b>Доставка</b>адрес и время</div>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="../../" data-vt>Анель Ахметова</a>
+    <a class="top__back" href="../../#cases" data-vt>Все кейсы</a>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Главы кейса">
+  <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+  <button type="button" data-chap="0">Начало</button>
+  <button type="button" data-chap="1">Повод</button>
+  <button type="button" data-chap="2">Цветы</button>
+  <button type="button" data-chap="3">Букет</button>
+  <button type="button" data-chap="4">Доставка</button>
+</nav>
+
+<main>
+  <section class="chap chap--hero">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="case-kicker">Кейс 6 из 8. Тестирование агента</p>
+        <h1 class="case-title" style="view-transition-name: title-flowers">Магазин цветов</h1>
+        <p class="case-lead">Агент принимает заказ: узнаёт повод, помогает выбрать цветы, собирает букет и оформляет доставку. Я тестировала этот сценарий перед запуском.</p>
+        <dl class="case-meta">
+          <dt>Роль</dt><dd>тестирование сценария</dd>
+          <dt>Проверяла</dt><dd>диалоги, ошибки, краевые случаи</dd>
+          <dt>Языки</dt><dd>русский, казахский</dd>
+        </dl>
+        <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Повод</p>
+        <h2>Кому букет</h2>
+        <ul class="say">
+          <li class="client"><span class="who">Клиент</span>Нужен букет маме на день рождения.</li>
+          <li class="bot"><span class="who">Агент</span>Отличный повод! Какие цветы она любит?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Цветы</p>
+        <h2>Выбор цветов</h2>
+        <ul class="chips"><li>Розы</li><li>Тюльпаны</li><li class="hit">Пионы</li><li>Хризантемы</li><li class="hit">Эустома</li></ul>
+        <p>Агент предлагает только то, что сейчас есть в магазине, и помогает определиться, если клиент не знает.</p>
+        <p class="aside">Что я проверяла: клиент передумал на середине, назвал цветы, которых нет, перебил агента.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Букет</p>
+        <h2>Собираем букет</h2>
+        <p>Состав, размер и упаковка. Агент повторяет заказ целиком, чтобы клиент подтвердил.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Доставка</p>
+        <h2>Адрес и время</h2>
+        <ul class="say">
+          <li class="bot"><span class="who">Агент</span>Доставим завтра с десяти до двенадцати. Подписать открытку?</li>
+          <li class="client"><span class="who">Клиент</span>Да: «Маме с любовью».</li>
+        </ul>
+        <p>Проверяла и сложные случаи: доставка на сегодня, адрес по частям, смена времени в конце разговора.</p>
+      </div>
+    </div>
+  </section>
+  <section class="case-end">
+    <div class="wrap">
+      <p class="result">Нашла и описала ошибки сценария до того, как с агентом заговорили реальные клиенты.</p>
+      <p class="result-note">Тестирование — моя первая роль в команде, и я до сих пор проверяю каждого своего агента так же.</p>
+      <a class="next" href="../graf/" data-vt>
+        <small>Следующий кейс</small>
+        <strong>Из одного промпта в граф сценария</strong>
+      </a>
+      <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
+    </div>
+  </section>
+</main>
+
+<script src="../../js/nav.js"></script>
+<script type="module" src="../../js/cases/flowers.js"></script>
+</body>
+</html>
