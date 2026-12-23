@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Подбор автомобиля — кейс | Анель Ахметова</title>
+<meta name="description" content="Агент узнаёт бюджет, тип кузова и как клиент будет ездить, предлагает подходящие модели и записывает на тест-драйв.">
+<meta property="og:title" content="Подбор автомобиля — кейс Анель Ахметовой">
+<meta property="og:description" content="Агент узнаёт бюджет, тип кузова и как клиент будет ездить, предлагает подходящие модели и записывает на тест-драйв.">
+<meta property="og:image" content="https://megakroshka.github.io/Megakroshka/img/Anel.jpg">
+<meta name="theme-color" content="#0d1626">
+<link rel="icon" href="../../icons/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/case.css">
+<link rel="stylesheet" href="../../css/transitions.css">
+<style>:root { --accent: #ff7a59; --next: #f7d154; }</style>
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="case-page">
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="tags" aria-hidden="true">
+  <div class="tag" data-stage="1"><b>Запрос</b>бюджет и кузов</div>
+  <div class="tag" data-stage="2"><b>Подбор</b>только из наличия</div>
+  <div class="tag" data-stage="3"><b>Детали</b>комплектация и расход</div>
+  <div class="tag" data-stage="4"><b>Тест-драйв</b>день и время</div>
+</div>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__name" href="../../" data-vt>Анель Ахметова</a>
+    <a class="top__back" href="../../#cases" data-vt>Все кейсы</a>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Главы кейса">
+  <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+  <button type="button" data-chap="0">Начало</button>
+  <button type="button" data-chap="1">Запрос</button>
+  <button type="button" data-chap="2">Подбор</button>
+  <button type="button" data-chap="3">Детали</button>
+  <button type="button" data-chap="4">Тест-драйв</button>
+</nav>
+
+<main>
+  <section class="chap chap--hero">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="case-kicker">Кейс 3 из 8. Голосовой агент автосалона</p>
+        <h1 class="case-title" style="view-transition-name: title-avto">Подбор автомобиля</h1>
+        <p class="case-lead">Агент узнаёт бюджет, тип кузова и как клиент будет ездить, предлагает подходящие модели и записывает на тест-драйв.</p>
+        <dl class="case-meta">
+          <dt>Роль</dt><dd>сценарий, промпты</dd>
+          <dt>Стек</dt><dd>граф сценария, каталог автомобилей</dd>
+          <dt>Языки</dt><dd>русский, казахский</dd>
+        </dl>
+        <button class="show-btn" type="button" data-show aria-pressed="false"><i aria-hidden="true"></i><span data-label>Смотреть показ</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Запрос</p>
+        <h2>Какая машина нужна</h2>
+        <ul class="say">
+          <li class="client"><span class="who">Клиент</span>Нужна экономичная машина для города, лучше гибрид, до пятнадцати миллионов.</li>
+          <li class="bot"><span class="who">Агент</span>Поняла: гибрид для города, до пятнадцати миллионов. Новый или с пробегом?</li>
+        </ul>
+        <ul class="chips"><li class="hit">Бюджет</li><li>Кузов</li><li class="hit">Гибрид или бензин</li><li>Новый или с пробегом</li><li>Привод</li></ul>
+        <p class="aside">Выберите машину: нажмите на неё или на название внизу, потяните мышью вбок, чтобы повернуть.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Подбор</p>
+        <h2>Только то, что есть в наличии</h2>
+        <p>Из каталога остаются модели, которые подходят под ответы клиента: под гибрид подходит Toyota Prius, а подсветка у бензинового Kia Sportage гаснет. Машин, которых нет в наличии, агент не предлагает.</p>
+        <p class="aside">Два-три варианта за раз: голосом длинный список не воспринимается.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Детали</p>
+        <h2>Комплектации и расход</h2>
+        <p>На вопросы про комплектации, расход и кредит агент отвечает по данным каталога. Торг и сложные вопросы оставляет менеджеру.</p>
+        <p class="aside">Нажмите на машину или на её название внизу, потяните мышью вбок, чтобы повернуть. Если ничего не трогать, гараж сам перебирает варианты.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chap">
+    <div class="wrap">
+      <div class="chap__text">
+        <p class="chap__step">Тест-драйв</p>
+        <h2>Запись в один звонок</h2>
+        <ul class="say">
+          <li class="bot"><span class="who">Агент</span>Записать вас на тест-драйв <span data-car-gen>Тойоты Приус</span>? Есть суббота, одиннадцать утра.</li>
+          <li class="client"><span class="who">Клиент</span>Давайте.</li>
+        </ul>
+        <p>Агент фиксирует модель, день и время и передаёт заявку менеджеру салона.</p>
+      </div>
+    </div>
+  </section>
+  <section class="case-end">
+    <div class="wrap">
+      <p class="result">Клиент за один звонок получает подходящие варианты и время тест-драйва.</p>
+      <p class="result-note">Модели и цены в примерах условные.</p>
+      <a class="next" href="../telecom/" data-vt>
+        <small>Следующий кейс</small>
+        <strong>Сотовая связь: тарифы и акции</strong>
+      </a>
+      <a class="next__all link" href="../../#cases" data-vt>Все кейсы на главной</a>
+      <p class="credits">3D-модели: <a href="https://sketchfab.com/3d-models/toyota-prius-2020-ad0d925cb51040798d96f166db8c7f80">Toyota Prius 2020</a> — ItsDiyor, <a href="https://sketchfab.com/3d-models/kia-sportage-98a84407998a4bc6b4dee912b289f15b">Kia Sportage</a> — karaman.arman, лицензия <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </div>
+  </section>
+</main>
+
+<script src="../../js/nav.js"></script>
+<script type="module" src="../../js/cases/avto.js"></script>
+</body>
+</html>
